@@ -1,0 +1,53 @@
+.board {
+  position: relative;
+  width: min(760px, 100%);
+  aspect-ratio: 736 / 1104;
+  margin: 0 auto;
+  container-type: inline-size;
+  background-color: #f3e7de;
+  background-image:
+    linear-gradient(rgba(122, 31, 43, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(122, 31, 43, 0.08) 1px, transparent 1px);
+  background-size: 2.6cqw 2.6cqw;
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+}
+.board svg { display: block; overflow: visible; }
+
+.board-edge { position: absolute; background: var(--burgundy); z-index: 0; }
+.board-edge::after { content: ''; position: absolute; inset: 0.6cqw; background: #8e2a3a; clip-path: inherit; }
+.board-edge.e1 { left: -2%; top: -2%; width: 30%; height: 9%; clip-path: polygon(0 0, 100% 0, 80% 30%, 60% 22%, 40% 60%, 20% 50%, 8% 100%, 0 100%); }
+.board-edge.e2 { right: -2%; top: -2%; width: 25%; height: 22%; clip-path: polygon(0 0, 100% 0, 100% 100%, 85% 60%, 70% 40%, 58% 18%, 30% 10%); }
+.board-edge.e3 { left: -2%; bottom: -2%; width: 22%; height: 30%; clip-path: polygon(0 0, 30% 12%, 50% 34%, 70% 50%, 82% 72%, 100% 100%, 0 100%); }
+.board-edge.e4 { right: -2%; bottom: -2%; width: 30%; height: 12%; clip-path: polygon(100% 0, 80% 20%, 60% 40%, 30% 60%, 10% 90%, 0 100%, 100% 100%); }
+
+.newsprint {
+  background: repeating-linear-gradient(#efe6d8 0 0.9cqw, #cfc4b4 0.9cqw 1.05cqw);
+  clip-path: polygon(10% 0, 100% 3%, 100% 100%, 0 96%, 6% 50%);
+  transform: rotate(-4deg);
+  opacity: 0.9;
+}
+
+.board .polaroid { padding: 2.2cqw 2.2cqw 4cqw; z-index: 2; }
+.board .polaroid-add { font-size: 4cqw; }
+.board .sparkle { font-size: 2.2cqw; }
+.board .sticky { box-shadow: 0 0.8cqw 1.6cqw rgba(61, 12, 21, 0.22); }
+
+.reminder {
+  z-index: 3;
+  cursor: pointer;
+  background: linear-gradient(170deg, #f7cdd3, #f0b9c1);
+  padding: 2.5cqw 2.5cqw 3cqw;
+  text-align: center;
+  font-family: var(--font-hand);
+  color: var(--ink);
+  box-shadow: var(--shadow);
+  clip-path: var(--torn);
+}
+.reminder p { font-size: 4.3cqw; line-height: 1.2; margin: 1.6cqw 0 2cqw; }
+.reminder b { color: var(--burgundy); font-weight: 700; font-size: 1.1em; }
+.reminder-tag { display: inline-block; background: #fbe4e7; padding: 0.4cqw 1.6cqw; font-size: 2.9cqw; transform: rotate(-1deg); }
+.reminder-pill { display: inline-block; background: var(--burgundy); color: #fde8ec; padding: 0.6cqw 2cqw; font-size: 3cqw; }
+
+.beat { animation: beat 1.8s ease-in-out infinite; }
+@keyframes beat { 0%, 100% { transform: scale(1); } 15% { transform: scale(1.18); } 30% { transform: scale(1); } 45% { transform: scale(1.12); } }

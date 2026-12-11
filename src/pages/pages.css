@@ -1,0 +1,149 @@
+/* ── memories ─────────────────────────────── */
+.memories-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 40px 28px;
+  padding-top: 10px;
+}
+.memory-cell { position: relative; }
+.memory-cell:nth-child(even) { margin-top: 26px; }
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background: rgba(61, 12, 21, 0.75);
+  backdrop-filter: blur(4px);
+  display: grid;
+  place-items: center;
+  padding: 16px;
+}
+.lightbox-card { width: min(520px, 88vw); cursor: grab; touch-action: pan-y; }
+.lightbox-card:active { cursor: grabbing; }
+.lb-btn {
+  position: fixed;
+  border: none;
+  background: var(--paper);
+  color: var(--wine);
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  font-size: 30px;
+  line-height: 1;
+  box-shadow: var(--shadow);
+}
+.lb-btn.prev { left: 16px; top: 50%; }
+.lb-btn.next { right: 16px; top: 50%; }
+.lb-btn.close { right: 16px; top: 16px; }
+
+/* ── letter ───────────────────────────────── */
+.letter-stage { display: grid; place-items: center; min-height: 60vh; padding: 24px 0; }
+.envelope {
+  position: relative;
+  width: min(420px, 90vw);
+  aspect-ratio: 3 / 2;
+  border: none;
+  background: linear-gradient(160deg, #f2c4c9, #e8a3ad);
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding-bottom: 18px;
+  overflow: hidden;
+}
+.env-flap {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 62%;
+  background: linear-gradient(180deg, #c9707d, #b35a68);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+.env-seal {
+  position: absolute;
+  top: 46%;
+  left: 50%;
+  margin: -32px 0 0 -32px;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #a8364a, #5b1420);
+  display: grid;
+  place-items: center;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.3);
+}
+.env-to { font-family: var(--font-hand); font-size: 28px; color: var(--wine); }
+.env-hint { font-family: var(--font-hand); font-size: 18px; color: var(--wine); opacity: 0.7; }
+
+.letter-paper {
+  position: relative;
+  width: min(640px, 100%);
+  padding: 48px 40px 56px 64px;
+  background-color: #fffaf5;
+  background-image:
+    linear-gradient(90deg, transparent 46px, rgba(201, 112, 125, 0.6) 46px, rgba(201, 112, 125, 0.6) 48px, transparent 48px),
+    repeating-linear-gradient(transparent 0 33px, rgba(122, 31, 43, 0.15) 33px 34px);
+  box-shadow: var(--shadow-lg);
+  font-family: var(--font-hand);
+  font-size: clamp(22px, 2.6vw, 27px);
+  line-height: 34px;
+  color: #2b1d1f;
+}
+.letter-paper p { margin: 0 0 34px; }
+.letter-greeting { font-size: 1.35em; color: var(--burgundy); font-weight: 700; }
+.letter-sign { text-align: right; color: var(--wine); }
+.letter-sign b { font-size: 1.3em; }
+@media (max-width: 520px) {
+  .letter-paper { padding: 40px 18px 48px 56px; }
+}
+
+/* ── reasons ──────────────────────────────── */
+.reasons-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 28px;
+}
+.reason {
+  position: relative;
+  border: none;
+  background: none;
+  padding: 0;
+  aspect-ratio: 1 / 1;
+  perspective: 900px;
+}
+.reason-inner { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; }
+.reason-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 24px;
+  padding: 16px;
+}
+.reason-face.back { transform: rotateY(180deg); color: var(--wine); }
+.reason-num { font-family: 'Abril Fatface', serif; font-size: 44px; line-height: 1; }
+
+/* ── wishes ───────────────────────────────── */
+.cake-stage { position: relative; display: flex; flex-direction: column; align-items: center; gap: 20px; padding: 20px 0 10px; }
+.cake-btn { position: relative; border: none; background: none; padding: 30px 30px 0; }
+.smoke {
+  position: absolute;
+  top: 18%;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: rgba(180, 170, 165, 0.7);
+  filter: blur(4px);
+  pointer-events: none;
+}
+.wishes-wall {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 26px;
+  margin-top: 30px;
+}
