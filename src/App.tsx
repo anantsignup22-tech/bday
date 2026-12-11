@@ -11,6 +11,7 @@ import Letter from './pages/Letter';
 import Reasons from './pages/Reasons';
 import Wishes from './pages/Wishes';
 import Editor from './pages/Editor';
+import './styles/mobile.css'; // must come after page styles
 
 function RequireUnlock({ children }: { children: ReactElement }) {
   return isUnlocked() ? children : <Navigate to="/" replace />;

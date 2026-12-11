@@ -37,7 +37,7 @@ export default function Gate() {
 
   return (
     <motion.main
-      className="page"
+      className="page gate"
       style={{ padding: 0, height: '100vh' }}
       exit={{ opacity: 0, scale: 1.08, filter: 'blur(6px)' }}
       transition={{ duration: 0.6 }}
@@ -52,9 +52,9 @@ export default function Gate() {
       <DoodleStar size={28} style={{ position: 'absolute', top: '14%', right: '18%' }} />
       <Twinkle size={18} style={{ position: 'absolute', bottom: '18%', left: '44%' }} />
       <DoodleHeart size={30} color="#c9707d" style={{ position: 'absolute', bottom: '12%', right: '10%', transform: 'rotate(14deg)' }} />
-      <Bow size={80} style={{ position: 'absolute', top: 14, right: 18, transform: 'rotate(12deg)', zIndex: 1 }} />
+      <Bow size={80} className="gate-bow" style={{ position: 'absolute', top: 14, right: 18, transform: 'rotate(12deg)', zIndex: 1 }} />
 
-      <div style={{ position: 'absolute', top: 20, left: 0, right: 0, zIndex: 3, pointerEvents: 'none', textAlign: 'center' }}>
+      <div className="gate-top" style={{ position: 'absolute', top: 20, left: 0, right: 0, zIndex: 3, pointerEvents: 'none', textAlign: 'center' }}>
         <RansomTitle lines={['AIM FOR', 'MY HEART']} size="clamp(26px, 5.5vw, 56px)" />
         <AnimatePresence>
           {!started && (
@@ -78,6 +78,7 @@ export default function Gate() {
         {misses > 0 && !hit && (
           <motion.div
             key={misses}
+            className="gate-miss"
             style={{ position: 'absolute', bottom: 28, left: 16, zIndex: 3, pointerEvents: 'none' }}
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -92,7 +93,7 @@ export default function Gate() {
 
       {misses >= 5 && !hit && (
         <motion.button
-          className="btn-paper"
+          className="btn-paper gate-skip"
           style={{ position: 'absolute', bottom: 28, right: 16, zIndex: 4, fontSize: 20 }}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}

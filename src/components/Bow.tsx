@@ -1,8 +1,8 @@
 import type { CSSProperties } from 'react';
 
-export function Bow({ size = 90, style, color = '#6e1726' }: { size?: number; style?: CSSProperties; color?: string }) {
+export function Bow({ size = 90, style, color = '#6e1726', className }: { size?: number; style?: CSSProperties; color?: string; className?: string }) {
   return (
-    <svg width={size} height={size * 0.85} viewBox="0 0 120 100" style={style} aria-hidden>
+    <svg className={className} width={size} height={size * 0.85} viewBox="0 0 120 100" style={style} aria-hidden>
       <defs>
         <linearGradient id="satin" x1="0" y1="0" x2="1" y2="1">
           <stop offset="0" stopColor="#a8364a" />

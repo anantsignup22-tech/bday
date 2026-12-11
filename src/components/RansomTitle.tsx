@@ -24,24 +24,31 @@ export function RansomTitle({ lines, size = 'clamp(34px, 7vw, 72px)', delay = 0 
     <div className="ransom" style={{ fontSize: size }} aria-label={lines.join(' ')}>
       {lines.map((line, li) => (
         <div className="ransom-line" key={li} aria-hidden>
-          {line.split('').map((ch, ci) => {
-            const i = idx++;
-            if (ch === ' ') return <span key={ci} style={{ width: '0.35em' }} />;
-            const s = STYLES[Math.floor(rand(i) * STYLES.length)];
-            const rot = (rand(i, 2) - 0.5) * 14;
-            const lower = rand(i, 3) > 0.65;
+          {/* letters are grouped per word so narrow screens wrap between words, never mid-word */}
+          {line.split(' ').map((word, wi) => {
+            if (wi > 0) idx++; // the space keeps its slot so letter styles stay identical
             return (
-              <motion.span
-                key={ci}
-                className="ransom-letter"
-                style={{ background: s.bg, color: s.color, fontFamily: s.font }}
-                initial={{ opacity: 0, y: -40, rotate: rot * 3, scale: 1.6 }}
-                animate={{ opacity: 1, y: 0, rotate: rot, scale: 1 }}
-                transition={{ delay: delay + i * 0.06, type: 'spring', stiffness: 260, damping: 14 }}
-                whileHover={{ rotate: -rot, scale: 1.15 }}
-              >
-                {lower ? ch.toLowerCase() : ch.toUpperCase()}
-              </motion.span>
+              <span className="ransom-word" key={wi}>
+                {word.split('').map((ch, ci) => {
+                  const i = idx++;
+                  const s = STYLES[Math.floor(rand(i) * STYLES.length)];
+                  const rot = (rand(i, 2) - 0.5) * 14;
+                  const lower = rand(i, 3) > 0.65;
+                  return (
+                    <motion.span
+                      key={ci}
+                      className="ransom-letter"
+                      style={{ background: s.bg, color: s.color, fontFamily: s.font }}
+                      initial={{ opacity: 0, y: -40, rotate: rot * 3, scale: 1.6 }}
+                      animate={{ opacity: 1, y: 0, rotate: rot, scale: 1 }}
+                      transition={{ delay: delay + i * 0.06, type: 'spring', stiffness: 260, damping: 14 }}
+                      whileHover={{ rotate: -rot, scale: 1.15 }}
+                    >
+                      {lower ? ch.toLowerCase() : ch.toUpperCase()}
+                    </motion.span>
+                  );
+                })}
+              </span>
             );
           })}
         </div>

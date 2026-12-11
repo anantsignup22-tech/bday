@@ -66,6 +66,20 @@ public/photos/             user photos go here (empty)
 - **Not tested against a real Supabase project.** No project was available.
 - Replaced or removed photos are not deleted from storage, so unused files will build up over time.
 
+## Mobile responsiveness
+- The phone breakpoint is `max-width: 640px`. It's defined as `MOBILE_QUERY` in `src/useIsMobile.ts` and repeated in `src/styles/mobile.css`. Every mobile override lives in `mobile.css`, which `App.tsx` imports after the page CSS. Keep desktop changes out of it.
+- **CSS load order matters:** `main.tsx` must import `tokens.css` before `App`. When `tokens.css` loaded last, its `.sticky` rule overrode `.reason-face`, which broke the desktop flip cards.
+- **Home on phones:** `Home.tsx` renders `HomeMobile.tsx` (a stacked scrapbook, styled in `home-mobile.css`) below 641px, and the original collage (`HomeDesktop`) everywhere else.
+- **Mobile changes:**
+  - The nav becomes a bottom tab bar, with the icon above the label.
+  - Memories, Reasons and Wishes use two-column grids.
+  - The lightbox's previous/next buttons move to the bottom.
+  - Page titles get smaller.
+  - The editor's action bar becomes one scrollable row with Save first.
+  - Safe-area padding is added for notched phones (`viewport-fit=cover`).
+- **Game:** phones held sideways (`h < 520`, landscape) place the heart and bow lower, under the title. In portrait the heart sits at least 190px from the top.
+- **Checked** with headless Edge (puppeteer-core) at 390×844, 360×740 and 844×390, plus desktop at 1440×900. No page scrolls sideways at any size. Desktop before/after pixel diffs were 0.01% or less on every page except Reasons, where the difference is the flip-card fix, and the archery screen, where the heart is moving. The signed-in editor panel wasn't checked at phone width, because it needs a login.
+
 ## Known issues / risks (all unverified)
 1. **Compare with the image by eye.** Positions in `Home.tsx` were estimated from the 736×1104 source. Expect overlaps and drift, especially around the title, the reminder card and emoji strip, the "thankful" note between the flower and photo 2, and the bottom banner.
 2. **Text is small on phones.** On a 375px screen the board is about 343px wide, so 3.2cqw is roughly 11px. You may need minimum font sizes, or a separate stacked layout under about 480px.

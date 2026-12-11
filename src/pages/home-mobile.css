@@ -1,0 +1,37 @@
+/* phone-only scrapbook (rendered instead of .board below 641px) */
+.hm { display: flex; flex-direction: column; gap: 34px; padding-top: 4px; }
+.hm section { position: relative; }
+.hm svg { display: block; overflow: visible; }
+
+.hm-title { padding: 18px 8px 4px; }
+
+.hm-photo .polaroid { padding: 12px 12px 26px; z-index: 2; }
+.hm-photo .polaroid-add { font-size: 20px; }
+.hm-left { width: 84%; }
+.hm-right { width: 84%; margin-left: auto; }
+.hm-cake { position: absolute; right: -52px; top: -34px; z-index: 3; }
+.hm-tag { position: absolute; left: -8px; bottom: -34px; width: 112px; z-index: 3; }
+.hm-flower { position: absolute; left: -50px; bottom: -40px; z-index: 3; }
+
+.hm-reminder { width: 92%; margin-left: auto; margin-top: 20px; }
+.hm-reminder .reminder {
+  background: linear-gradient(170deg, #f7cdd3, #f0b9c1);
+  padding: 16px 14px 18px;
+  text-align: center;
+  font-family: var(--font-hand);
+  color: var(--ink);
+  clip-path: var(--torn);
+  cursor: pointer;
+}
+.hm-reminder .reminder p { font-size: 27px; line-height: 1.2; margin: 10px 0 12px; }
+.hm-reminder .reminder b { color: var(--burgundy); font-weight: 700; font-size: 1.1em; }
+.hm-reminder .reminder-tag { display: inline-block; background: #fbe4e7; padding: 2px 10px; font-size: 19px; transform: rotate(-1deg); }
+.hm-reminder .reminder-pill { display: inline-block; background: var(--burgundy); color: #fde8ec; padding: 4px 12px; font-size: 19px; }
+
+.hm-notes { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding: 0 4px; }
+.hm-notes .sticky { font-size: 22px; padding: 18px 8px 14px; }
+
+.hm-plate { display: flex; align-items: center; justify-content: center; gap: 14px; flex-wrap: wrap; margin-top: 22px; }
+.hm-plate .sticky { padding: 14px 12px; }
+
+.hm-banner { display: flex; align-items: center; justify-content: center; gap: 8px; }

@@ -2,11 +2,11 @@ import { NavLink, useLocation } from 'react-router-dom';
 import { motion } from 'motion/react';
 
 const LINKS = [
-  { to: '/home', label: 'Home 🎀' },
-  { to: '/memories', label: 'Memories 📸' },
-  { to: '/letter', label: 'Letter 💌' },
-  { to: '/reasons', label: 'Reasons 💗' },
-  { to: '/wishes', label: 'Wishes 🎂' },
+  { to: '/home', label: 'Home', icon: '🎀' },
+  { to: '/memories', label: 'Memories', icon: '📸' },
+  { to: '/letter', label: 'Letter', icon: '💌' },
+  { to: '/reasons', label: 'Reasons', icon: '💗' },
+  { to: '/wishes', label: 'Wishes', icon: '🎂' },
 ];
 
 export function NavTabs() {
@@ -16,7 +16,7 @@ export function NavTabs() {
       {LINKS.map((l) => (
         <NavLink key={l.to} to={l.to} className={({ isActive }) => (isActive ? 'active' : '')}>
           {pathname === l.to && <motion.span layoutId="nav-pill" className="nav-pill" />}
-          {l.label}
+          <span className="nav-text">{l.label}</span> <span className="nav-icon">{l.icon}</span>
         </NavLink>
       ))}
     </motion.nav>

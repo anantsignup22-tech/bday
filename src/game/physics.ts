@@ -27,8 +27,13 @@ export const MAX_PULL_FRACTION = 0.22; // of min(w,h)
 export function makeWorld(w: number, h: number): World {
   const portrait = h > w * 1.1;
   const m = Math.min(w, h);
-  const bow = portrait ? { x: w * 0.5, y: h * 0.8 } : { x: w * 0.15, y: h * 0.62 };
-  const heartBase = portrait ? { x: w * 0.5, y: h * 0.3 } : { x: w * 0.78, y: h * 0.45 };
+  const short = !portrait && h < 520; // phone held sideways
+  const bow = portrait ? { x: w * 0.5, y: h * 0.8 } : short ? { x: w * 0.15, y: h * 0.72 } : { x: w * 0.15, y: h * 0.62 };
+  const heartBase = portrait
+    ? { x: w * 0.5, y: Math.max(h * 0.3, 190) } // stay below the title on short phones
+    : short
+      ? { x: w * 0.78, y: h * 0.6 }
+      : { x: w * 0.78, y: h * 0.45 };
   return {
     w,
     h,

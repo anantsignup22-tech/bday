@@ -16,6 +16,9 @@ import { TornBanner } from '../components/TornBanner';
 import { EmojiStrip } from '../components/EmojiStrip';
 import { Burst, DoodleArrow, DoodleHeart, DoodleStar, FilledHeart, Twinkle } from '../components/Doodles';
 import './home.css';
+import './home-mobile.css';
+import { HomeMobile } from './HomeMobile';
+import { useIsMobile } from '../useIsMobile';
 
 // position helper: values are % of the board (which keeps the source image's 2:3 ratio)
 const at = (left: number, top: number, width?: number, extra: CSSProperties = {}): CSSProperties => ({
@@ -26,7 +29,19 @@ const at = (left: number, top: number, width?: number, extra: CSSProperties = {}
   ...extra,
 });
 
+/** phones get a stacked layout; tablets & desktop keep the original collage untouched */
 export default function Home() {
+  const mobile = useIsMobile();
+  if (!mobile) return <HomeDesktop />;
+  return (
+    <PageTransition>
+      <HomeMobile />
+      <p className="page-sub" style={{ marginTop: 36 }}>psst… tap the notes &amp; photos to explore 💌</p>
+    </PageTransition>
+  );
+}
+
+function HomeDesktop() {
   const config = useContent();
   const nav = useNavigate();
   const [p1, p2] = config.heroPhotos;

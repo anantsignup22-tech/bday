@@ -90,7 +90,7 @@ export default function Wishes() {
           transition={blown ? { duration: 0.6 } : { repeat: Infinity, duration: 2.5 }}
           aria-label="Blow out the candles"
         >
-          <CakeSticker size={260} lit={!blown} candles={5} />
+          <CakeSticker size={260} lit={!blown} candles={5} style={{ maxWidth: '100%', height: 'auto' }} />
           <AnimatePresence>
             {blown &&
               [0, 1, 2, 3, 4].map((i) => (
@@ -121,7 +121,7 @@ export default function Wishes() {
           <motion.section initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.6 }}>
             <div className="wishes-wall">
               {config.wishes.map((w, i) => (
-                <StickyNote key={i} color={NOTE_COLORS[i % NOTE_COLORS.length]} rotate={((i * 41) % 9) - 4} delay={0.9 + i * 0.15} style={{ fontSize: 26, minHeight: 120, display: 'grid', placeItems: 'center' }}>
+                <StickyNote key={i} className="wish-note" color={NOTE_COLORS[i % NOTE_COLORS.length]} rotate={((i * 41) % 9) - 4} delay={0.9 + i * 0.15} style={{ fontSize: 26, minHeight: 120, display: 'grid', placeItems: 'center' }}>
                   {w}
                 </StickyNote>
               ))}

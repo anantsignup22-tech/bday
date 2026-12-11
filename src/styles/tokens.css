@@ -89,7 +89,8 @@ a { color: inherit; }
 
 /* ── ransom title ───────────────────────────── */
 .ransom { display: flex; flex-direction: column; align-items: center; gap: 6px; }
-.ransom-line { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; }
+.ransom-line { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px calc(0.35em + 8px); }
+.ransom-word { display: flex; gap: 4px; }
 .ransom-letter {
   display: inline-flex;
   align-items: center;
